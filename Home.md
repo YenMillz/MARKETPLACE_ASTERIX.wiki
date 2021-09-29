@@ -42,13 +42,13 @@ offset (optional) - Specifies the number of items to skip. The default value is 
 limit (optional) - Specifies the maximum page size, between 0 and 50, with a default value of 10. Setting limit=0 returns only the overall properties of a collection resource, such as the total number of available items, without getting the properties of any individual item.
 If the limit argument fails to validate, the API may respond with an error like the example below:
 
-`{`
-    `errors: [`
-        `{`
-            `message: "limit: Must be an integer"`
-        `}`
-    `]`
-`}`
+{
+    errors: [
+        {
+            message: "limit: Must be an integer"
+        }
+    ]
+}
 
 ## Response format
 All resources containing links to Atlassian Marketplace resources and web pages use the HAL specification with JSON (with some extensions as described below under POST and PUT, for cases that HAL does not cover). Such links will always be within a top-level _links or _embedded object. External links provided by third parties are considered simple data properties and can appear anywhere in a representation.
