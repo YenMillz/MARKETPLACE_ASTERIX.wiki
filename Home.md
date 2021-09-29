@@ -71,10 +71,17 @@ All dates referenced by the API are in Coordinated Universal Time (UTC).
 The following response status codes may be accompanied by an error representation.
 
 **Status**	**Description**
+
 400	          Request body is malformed or has an illegal property value.
+
 401	          Authentication is required.
+
 403	          User was authenticated but is not authorized for this operation.
+
 404	          Resource does not exist or is not visible to this user.
+
 409	          Resource cannot be created or modified due to some state constraint.
+
 500	          Unexpected internal error in the Atlassian Marketplace.
+
 502	          Unexpected error in an external service.
