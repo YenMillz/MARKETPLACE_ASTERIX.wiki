@@ -34,3 +34,47 @@ URIs referring to content that is not provided by Atlassian Marketplace are alwa
 All request and response representations are in JSON and use the content type application/json with the UTF-8 character set, except for PATCH requests.
 
 The Marketplace API uses standard HTTP methods. Successful POST, PUT, and PATCH requests return a Location header in addition to the HTTP status codes documented below. Successful DELETE requests return only the status code. See the Errors section for information about responses that return an error.
+
+## Pagination
+The Marketplace API uses pagination to limit response size for resources that may return large numbers of results. HTTP clients may specify a smaller page size of N by adding the query parameter limit=N. A client may also specify a starting offset for a paginated resource by adding the query parameter offset=N, meaning that the first N items are skipped. Non-paginated resources ignore the limit and offset parameters:
+
+offset (optional) - Specifies the number of items to skip. The default value is 0.
+limit (optional) - Specifies the maximum page size, between 0 and 50, with a default value of 10. Setting limit=0 returns only the overall properties of a collection resource, such as the total number of available items, without getting the properties of any individual item.
+If the limit argument fails to validate, the API may respond with an error like the example below:
+
+`{`
+    `errors: [`
+        `{`
+            `message: "limit: Must be an integer"`
+        `}`
+    `]`
+`}`
+
+## Response format
+All resources containing links to Atlassian Marketplace resources and web pages use the HAL specification with JSON (with some extensions as described below under POST and PUT, for cases that HAL does not cover). Such links will always be within a top-level _links or _embedded object. External links provided by third parties are considered simple data properties and can appear anywhere in a representation.
+
+All resource links should:
+
+* be relative to the host root, for example, /api/v2/.
+* have a self link referring to themselves.
+Links to the Marketplace website may be absolute or relative URIs. External links must always be absolute URIs.
+
+When available, paginated responses provide the next and prev links to retrieve the next or previous page of items:
+
+* next Retrieves the next page of items.
+* prev Retrieves the previous page of items.
+
+## Dates
+All dates referenced by the API are in Coordinated Universal Time (UTC).
+
+## Errors
+The following response status codes may be accompanied by an error representation.
+
+**Status**	**Description**
+400	          Request body is malformed or has an illegal property value.
+401	          Authentication is required.
+403	          User was authenticated but is not authorized for this operation.
+404	          Resource does not exist or is not visible to this user.
+409	          Resource cannot be created or modified due to some state constraint.
+500	          Unexpected internal error in the Atlassian Marketplace.
+502	          Unexpected error in an external service.
