@@ -1,6 +1,6 @@
 # Welcome to the MARKETPLACE ASTERIX wiki!
 
-## **Representational state transfer**
+## Representational state transfer
 
 Representational state transfer (REST) is a software architectural style that was created to guide the design and development of the architecture for the World Wide Web. REST defines a set of constraints for how the architecture of an Internet-scale distributed hypermedia system, such as the Web, should behave. The REST architectural style emphasises the scalability of interactions between components, uniform interfaces, independent deployment of components, and the creation of a layered architecture to facilitate caching components to reduce user-perceived latency, enforce security, and encapsulate legacy systems.
 
@@ -19,7 +19,8 @@ Unsure about the types exposed in this API? Read more about our terminology.
 Version 2 is the latest release of the Marketplace API. Scroll down to view the latest API documentation for this version.
 
 Authentication
-The Marketplace API uses HTTP basic authentication. The username is your Atlassian Account email and the password is a generated API token. Once authenticated, you can view and modify most properties of your apps and your account. If you are not logged in, you are considered an unauthenticated user and will not be able to edit apps or vendor information.
+The Marketplace API uses HTTP basic authentication. The username is your ASTERIX Account email and the password is a generated API token. Once authenticated, you can view and modify most properties of your apps and your account. If you are not logged in, you are considered an unauthenticated user and will not be able to edit apps or vendor information.
 
 ## URI structure
 All Uniform Resource Identifiers (URIs) start with the following prefix:
+`http://localhost:8080/api/v2/`
