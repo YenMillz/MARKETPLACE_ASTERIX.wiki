@@ -23,4 +23,14 @@ The Marketplace API uses HTTP basic authentication. The username is your ASTERIX
 
 ## URI structure
 All Uniform Resource Identifiers (URIs) start with the following prefix:
+
 `http://localhost:8080/api/v2/`
+
+When a resource provides a link to another resource, the link URI will not include the hostname (for instance, the link will be /rest/2/addons rather than http://localhost:8080/api/v2/).
+
+URIs referring to content that is not provided by Atlassian Marketplace are always absolute (that is, they use http:// or https://) and are encoded as ordinary string properties.
+
+## Request format
+All request and response representations are in JSON and use the content type application/json with the UTF-8 character set, except for PATCH requests.
+
+The Marketplace API uses standard HTTP methods. Successful POST, PUT, and PATCH requests return a Location header in addition to the HTTP status codes documented below. Successful DELETE requests return only the status code. See the Errors section for information about responses that return an error.
