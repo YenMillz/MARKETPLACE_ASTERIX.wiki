@@ -88,7 +88,7 @@ The following response status codes may be accompanied by an error representatio
 
 Error responses may contain a JSON representation with a single top-level property, errors, that contains an array of objects (each with a message) and optional path and code properties. The path uses JSON Pointer format to refer to an invalid field in the request representation. If path is not present, the message describes a general condition that isn't tied to a specific field. If present, the code is a string that uniquely identifies the type of error. An example appears below:
 
-`{
+  {
 
     "errors": [
 
@@ -98,4 +98,4 @@ Error responses may contain a JSON representation with a single top-level proper
 
     ]
 
-}`
+  }
